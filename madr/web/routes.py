@@ -1,3 +1,4 @@
+import hashlib
 from pathlib import Path
 from typing import Annotated
 from urllib.parse import urlencode
@@ -16,6 +17,18 @@ from madr.security import criar_access_token, settings, verificar_senha
 
 BASE = Path(__file__).parent
 templates = Jinja2Templates(directory=str(BASE / 'templates'))
+
+
+def _asset_version() -> str:
+    """Hash curto do CSS: muda a URL a cada deploy e evita cache antigo."""
+    try:
+        conteudo = (BASE / 'static' / 'app.css').read_bytes()
+        return hashlib.sha256(conteudo).hexdigest()[:10]
+    except OSError:
+        return '1'
+
+
+templates.env.globals['asset_v'] = _asset_version()
 
 router = APIRouter(include_in_schema=False)
 Session = Annotated[AsyncSession, Depends(get_session)]
