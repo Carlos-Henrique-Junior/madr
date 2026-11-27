@@ -1,31 +1,31 @@
 {% if livros %}
-<table class="tabela">
-  <thead>
-    <tr>
-      <th>Título</th>
-      <th class="curto">Ano</th>
-      <th class="curto num">Romancista</th>
-      <th class="acoes-col"></th>
-    </tr>
-  </thead>
-  <tbody>
-    {% for livro in livros %}
-    <tr>
-      <td>{{ livro.titulo }}</td>
-      <td class="curto">{{ livro.ano }}</td>
-      <td class="curto num">{{ livro.romancista_id }}</td>
-      <td class="acoes-col">
+<ul class="estante">
+  {% for livro in livros %}
+  <li class="livro">
+    <div class="capa">
+      <h2 class="capa-titulo">{{ livro.titulo }}</h2>
+    </div>
+    <div class="ficha">
+      <p class="ficha-linha">
+        <span class="ficha-chave">ano</span>
+        <span>{{ livro.ano }}</span>
+      </p>
+      <p class="ficha-linha">
+        <span class="ficha-chave">romancista</span>
+        <span>nº {{ livro.romancista_id }}</span>
+      </p>
+      <div class="ficha-acoes">
         <a class="link" href="/livros/{{ livro.id }}/editar">editar</a>
         <button class="link perigo"
                 hx-post="/livros/{{ livro.id }}/excluir?titulo={{ titulo|urlencode }}&ano={{ ano|urlencode }}&page={{ page }}"
                 hx-target="#tabela"
                 hx-swap="innerHTML"
                 hx-confirm="Excluir “{{ livro.titulo }}”?">excluir</button>
-      </td>
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
+      </div>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
 
 {% if paginas > 1 %}
 <nav class="paginacao">

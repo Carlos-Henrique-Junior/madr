@@ -5,11 +5,11 @@
 <p class="sub">Visão rápida do que está catalogado.</p>
 
 <div class="metricas">
-  <div class="cartao metrica">
+  <div class="metrica">
     <span class="numero">{{ total_livros }}</span>
     <span class="rotulo">livros</span>
   </div>
-  <div class="cartao metrica">
+  <div class="metrica">
     <span class="numero">{{ total_romancistas }}</span>
     <span class="rotulo">romancistas</span>
   </div>
@@ -22,20 +22,15 @@
   </div>
 
   {% if recentes %}
-  <table class="tabela">
-    <thead>
-      <tr><th>Título</th><th>Ano</th><th class="num">Romancista</th></tr>
-    </thead>
-    <tbody>
-      {% for livro in recentes %}
-      <tr>
-        <td>{{ livro.titulo }}</td>
-        <td>{{ livro.ano }}</td>
-        <td class="num">{{ livro.romancista_id }}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+  <ul class="lista-fichas">
+    {% for livro in recentes %}
+    <li class="ficha-registro">
+      <span class="registro-nome">{{ livro.titulo }}</span>
+      <span class="registro-id">{{ livro.ano }}</span>
+      <span class="registro-id">romancista nº {{ livro.romancista_id }}</span>
+    </li>
+    {% endfor %}
+  </ul>
   {% else %}
   <p class="vazio">Nenhum livro no acervo ainda.</p>
   {% endif %}
